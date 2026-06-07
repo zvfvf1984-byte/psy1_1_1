@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Что видит ваш мозг? — 15 визуальных тестов на восприятие и оптические иллюзии">
+  <title>Что видит ваш мозг?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true">
+    <span class="glow glow-1"></span>
+    <span class="glow glow-2"></span>
+  </div>
+
+  <main class="app" id="brain-app">
+    <!-- Экран приветствия -->
+    <section class="screen screen-welcome active" id="screen-welcome" aria-labelledby="welcome-title">
+      <header class="welcome-header">
+        <div class="brain-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 8c-8 0-14 4-16 10-6 2-10 8-10 14 0 4 2 8 5 10-1 3-1 6 1 9 3 5 9 8 15 8 2 0 4 0 6-1 3 4 8 6 14 6 6 0 11-3 14-7 2-3 2-6 1-9 3-2 5-6 5-10 0-6-4-12-10-14C46 12 40 8 32 8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M32 22v20M24 30c2-2 5-3 8-3s6 1 8 3M24 38c2 2 5 3 8 3s6-1 8-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1 class="welcome-title" id="welcome-title">Что видит ваш мозг?</h1>
+        <p class="welcome-lead">
+          15 быстрых визуальных тестов. Смотрите на картинку и отвечайте, что заметили <em>первым</em>.
+          Правильных ответов нет — только ваше восприятие.
+        </p>
+      </header>
+
+      <ul class="welcome-features">
+        <li><span class="feature-num">01</span> Классические иллюзии с Wikimedia</li>
+        <li><span class="feature-num">02</span> Результаты не показываются сразу</li>
+        <li><span class="feature-num">03</span> В конце — разбор особенностей зрения</li>
+      </ul>
+
+      <button type="button" class="btn btn-primary btn-lg" id="btn-start">
+        Начать тест
+        <span class="btn-arrow" aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <!-- Экран теста -->
+    <section class="screen screen-test" id="screen-test" aria-live="polite" hidden>
+      <div class="test-top">
+        <div class="progress-wrap">
+          <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+        </div>
+        <span class="test-counter" id="test-counter">1 / 15</span>
+      </div>
+
+      <div class="illusion-frame" id="illusion-frame">
+        <div class="illusion-inner" id="illusion-inner"></div>
+      </div>
+
+      <div class="question-block">
+        <h2 class="question-text" id="question-text"></h2>
+        <fieldset class="options" id="options-fieldset">
+          <legend class="sr-only">Выберите ответ</legend>
+          <div class="options-list" id="options-list"></div>
+        </fieldset>
+      </div>
+
+      <div class="test-timer" id="test-timer" aria-hidden="true">
+        <div class="timer-ring" id="timer-ring"></div>
+      </div>
+    </section>
+
+    <!-- Экран перехода (микро-анимация между тестами) -->
+    <section class="screen screen-transition" id="screen-transition" aria-hidden="true" hidden>
+      <div class="transition-pulse"></div>
+    </section>
+
+    <!-- Финальный экран -->
+    <section class="screen screen-results" id="screen-results" aria-labelledby="results-title" hidden>
+      <header class="results-header">
+        <span class="results-badge">Тест завершён</span>
+        <h2 class="results-title" id="results-title">Как работает ваше восприятие</h2>
+        <p class="results-lead" id="results-lead"></p>
+      </header>
+
+      <div class="insights-list" id="insights-list"></div>
+
+      <div class="results-summary" id="results-summary"></div>
+
+      <div class="results-actions">
+        <button type="button" class="btn btn-primary" id="btn-restart">Пройти ещё раз</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/tests.js"></script>
+  <script src="js/illusion-images.js"></script>
+  <script src="js/illusions.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
